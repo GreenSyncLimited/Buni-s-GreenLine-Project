@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Buni' GreenLine Project</title>
+
+    <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <style>
+
+        body {
+            margin: 0;
+        }
+
+        #map {
+            height: 100vh;
+            width: 100%;
+        }
+
+        .farming-community-marker {
+            width: 10px;
+            height: 10px;
+            border: 2px solid white;
+            border-radius: 50%;
+            background: green;
+            box-shadow: 0 0 2px #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .farming-community-marker span {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: white;
+        }
+
+        .six-lga-label {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            color: #0066cc;
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script>
+
+        // Create map
+        const map = L.map('map').setView([11.746, 11.960], 8);
+
+        // Add basemap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Import GeoJSON
+        const layers = [
+            {
+                name: 'Yobe LGA Boundaries',
+                file: 'Yobe_LGAs_Boundary.json',
+                color: 'black'
+            },
+            {
+                name: '6 LGAs',
+                file: '6LGAS.json',
+                color: 'green'
+            },
+            {
+                name: 'Road Network',
+                file: 'Road.json',
+                color: 'orange'
+            },
+            {
+                name: 'Farming Communities',
+                file: 'Farming Communities.json',
+                color: 'red'
+            }
+        ];
+
+        // Create layer control
+        const layerControl = L.control.layers(null, {}).addTo(map);
+
+        // Import all GeoJSON layers
+        layers.forEach(item => {
+            fetch(item.file)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('File not found: ' + item.file);
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    let layer;
+
+                    if (item.name === 'Road Network') {
+                        // Black road casing with a white dashed center line
+                        const roadCasing = L.geoJSON(data, {
+                            style: {
+                                color: 'black',
+                                weight: 12,
+                                opacity: 1,
+                                lineCap: 'round',
+                                lineJoin: 'round'
+                            }
+                        });
+
+                        const roadDashes = L.geoJSON(data, {
+                            style: {
+                                color: 'white',
+                                weight: 3,
+                                opacity: 1,
+                                dashArray: '14, 12',
+                                lineCap: 'butt',
+                                lineJoin: 'round'
+                            }
+                        });
+
+                        layer = L.layerGroup([roadCasing, roadDashes]).addTo(map);
+                        roadDashes.bringToFront();
+                    } else {
+                        layer = L.geoJSON(data, {
+                            style: function(feature) {
+                                return {
+                                    color: item.color,
+                                    weight: 2,
+                                    fillOpacity: 0.15
+                                };
+                            },
+                            onEachFeature: function(feature, layer) {
+                                if (item.name === 'Yobe LGA Boundaries' || item.name === '6 LGAs') {
+                                    const properties = feature.properties || {};
+                                    const lgaNameKey = Object.keys(properties).find(key =>
+                                        /^lga(?:_?name)?$/i.test(key) || /lga.?name/i.test(key) || /^name$/i.test(key)
+                                    );
+                                    if (lgaNameKey && properties[lgaNameKey]) {
+                                        layer.bindTooltip(
+                                            `<span style="color: red; font-weight: bold;">${escapeHtml(properties[lgaNameKey])}</span>`,
+                                            {
+                                                sticky: true,
+                                                direction: 'auto',
+                                                className: 'lga-red-tooltip'
+                                            }
+                                        );
+                                    }
+                                }
+                            },
+
+                            pointToLayer: function(feature, latlng) {
+                                if (item.name === 'Farming Communities') {
+                                    const marker = L.marker(latlng, {
+                                        icon: L.divIcon({
+                                            className: '',
+                                            html: '<div class="farming-community-marker"><span></span></div>',
+                                            iconSize: [18, 18],
+                                            iconAnchor: [9, 9]
+                                        })
+                                    });
+                                    const properties = feature.properties || {};
+                                    const addressKey = Object.keys(properties).find(key => /address/i.test(key));
+                                    if (addressKey && properties[addressKey] != null) {
+                                        marker.bindTooltip(String(properties[addressKey]), {
+                                            direction: 'top',
+                                            sticky: true,
+                                            className: 'address-tooltip'
+                                        });
+                                    }
+                                    // Show LGA name for 6LGAS layer with red color and white outline
+                                    if (item.name === '6LGAS') {
+                                        const lgaNameKey = Object.keys(properties).find(key => /lga.?name/i.test(key) || /name/i.test(key));
+                                        if (lgaNameKey && properties[lgaNameKey]) {
+                                            marker.bindTooltip(
+                                                `<span style="color: red; font-weight: bold;">${escapeHtml(properties[lgaNameKey])}</span>`,
+                                                {
+                                                    direction: 'top',
+                                                    sticky: true,
+                                                    className: 'lga-red-tooltip'
+                                                }
+                                            );
+                                        }
+                                    }
+                                    return marker;
+                                }
+
+                                return L.circleMarker(latlng, {
+                                    radius: 5,
+                                    weight: 2,
+                                    color: item.color,
+                                    fillColor: item.color,
+                                    fillOpacity: 0.8
+                                });
+                            }
+                        }).addTo(map);
+                    }
+
+                    layerControl.addOverlay(layer, item.name);
+
+                    // Fit the map to Yobe LGA boundaries once they load
+                    if (item.name === 'Yobe LGA Boundaries') {
+                        const bounds = layer.getBounds ? layer.getBounds() : null;
+                        if (bounds && bounds.isValid()) {
+                            map.fitBounds(bounds);
+                        }
+                    }
+                })
+                .catch(error => console.error(item.file, error));
+        });
+
+        let sixLgaLayer = null;
+        let farmingCommunityFeatures = null;
+
+        const escapeHtml = value => String(value)
+            .replaceAll('&', '&amp;')
+            .replaceAll('<', '&lt;')
+            .replaceAll('>', '&gt;');
+
+        function findProperty(properties, patterns) {
+            const key = Object.keys(properties).find(property =>
+                patterns.some(pattern => pattern.test(property))
+            );
+            return key ? properties[key] : null;
+        }
+
+        function pointInRing(point, ring) {
+            let inside = false;
+
+            for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+                const xi = ring[i][0], yi = ring[i][1];
+                const xj = ring[j][0], yj = ring[j][1];
+
+                const crosses =
+                    (yi > point[1]) !== (yj > point[1]) &&
+                    point[0] < (xj - xi) * (point[1] - yi) /
+                        (yj - yi || 0) + xi;
+
+                if (crosses) inside = !inside;
+            }
+
+            return inside;
+        }
+
+        function pointInPolygon(point, geometry) {
+            if (!geometry) return false;
+
+            if (geometry.type === 'Polygon') {
+                return geometry.coordinates.some(ring =>
+                    pointInRing(point, ring)
+                );
+            }
+
+            if (geometry.type === 'MultiPolygon') {
+                return geometry.coordinates.some(polygon =>
+                    polygon.some(ring => pointInRing(point, ring))
+                );
+            }
+
+            if (geometry.type === 'GeometryCollection') {
+                return geometry.geometries.some(part =>
+                    pointInPolygon(point, part)
+                );
+            }
+
+            return false;
+        }
+
+        function updateLgaLabels() {
+            if (!sixLgaLayer || !farmingCommunityFeatures) return;
+
+            sixLgaLayer.eachLayer(layer => {
+                const feature = layer.feature;
+                if (!feature) return;
+
+                const properties = feature.properties || {};
+                const lgaName =
+                    findProperty(properties, [/^lga(?:name)?$/i, /lga/i, /^name$/i]) ||
+                    'Unnamed LGA';
+
+                let communityCount = 0;
+
+                farmingCommunityFeatures.features.forEach(community => {
+                    const geometry = community.geometry;
+                    if (!geometry) return;
+
+                    let coordinatesList = [];
+                    if (geometry.type === 'Point') {
+                        coordinatesList = [geometry.coordinates];
+                    } else if (geometry.type === 'MultiPoint') {
+                        coordinatesList = geometry.coordinates;
+                    }
+
+        coordinatesList.forEach(coords => {
+            if (coords && pointInPolygon(
+                coords,
+                feature.geometry
+            )) {
+                communityCount++;
+            }
+        });
+
+                });
+
+                // Update tooltip with LGA name and community count
+                layer.bindTooltip(
+                    `<div>${escapeHtml(lgaName)}</div>
+                     <div>Farming communities: ${communityCount}</div>`,
+                    {
+                        permanent: true,
+                        direction: 'auto',
+                        className: 'six-lga-label'
+                    }
+                );
+            });
+        }
+
+        // Hook into GeoJSON loading to assign sixLgaLayer and farmingCommunityFeatures
+        // This code should be placed inside the .then(data => { ... }) block of your fetch for each layer
+        // For clarity, this is a descriptive placeholder for where this logic should be
+
+        // End of script
+    </script>
+
+</body>
+</html>
