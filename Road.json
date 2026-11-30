@@ -1,0 +1,18 @@
+{"type":"FeatureCollection", "features": [
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.772005482970188,11.335143829939295],[11.704543489726946,11.372200417777133]]},"properties":{"id":null,"From-To":"Nyakire-Jangalawaji"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.704068405267487,11.371725333317674],[11.690290955943162,11.503323728587944]]},"properties":{"id":null,"From-To":"Jangalawaji-Kurbunga"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.690290955943162,11.503086186358212],[11.607151175537755,11.551307258993347]]},"properties":{"id":null,"From-To":"Kurbunga-Ngelshengele"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.606676091078297,11.55106971676362],[11.621403709321541,11.685518618790647]]},"properties":{"id":null,"From-To":"Ngelshengele-Ngelzarma"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.622828962699916,11.685993703250105],[11.499307003240457,11.757256372169024]]},"properties":{"id":null,"From-To":"Ngelzarma-Shanga"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.499307003240457,11.756306203250105],[11.46225041540262,11.878877993790645]]},"properties":{"id":null,"From-To":"Shanga-Kwoi'Ula"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.461300246483699,11.878877993790645],[11.441346699186402,11.978645730277133]]},"properties":{"id":null,"From-To":"Kwoi'Ula-Jajere"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.440871614726948,11.978170645817666],[11.423768574186408,12.098129471831179]]},"properties":{"id":null,"From-To":"Jajere-Koli"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.424006116416141,12.098367014060914],[11.47792820256479,12.173430358655509]]},"properties":{"id":null,"From-To":"Koli-Koriyel"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.478403287024248,12.174380527574428],[11.317824739726952,12.270347588385238]]},"properties":{"id":null,"From-To":"Koriyel-Borno Kichi"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.317349655267492,12.26939741946632],[11.181475499862087,12.257045223520374]]},"properties":{"id":null,"From-To":"Borno Kichi-Dufuna"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.180525330943167,12.257045223520374],[11.147744503240466,12.21476270662848]]},"properties":{"id":null,"From-To":"Dufuna-Birawa"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.147506961010743,12.21523779108794],[11.204992180605338,12.381042267439291]]},"properties":{"id":null,"From-To":"Birawa-Jaba"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.205467265064797,12.381042267439291],[11.15083255222696,12.551597588385237]]},"properties":{"id":null,"From-To":"Jaba-Ngelbowa"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.151307636686417,12.55159758838524],[11.100473599524253,12.698398686358214]]},"properties":{"id":null,"From-To":"Ngelbowa-Gwio"}},
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[11.100473599524259,12.697923601898752],[11.059141251551285,12.820020307979833]]},"properties":{"id":null,"From-To":"Gwio-Garin Alkali"}}
+]}

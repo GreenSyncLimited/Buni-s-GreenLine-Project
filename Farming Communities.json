@@ -1,0 +1,20 @@
+{"type":"FeatureCollection", "features": [
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.7724,11.3354]},"properties":{"address":"Nyakire","S/N":1}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.606709,11.5510774]},"properties":{"address":"Ngelshengele","S/N":2}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.6212812,11.6852532]},"properties":{"address":"Ngelzarma","S/N":3}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.4609479,11.8786596]},"properties":{"address":"Kwoi’ula","S/N":4}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.440947,11.9783495]},"properties":{"address":"Jajere","S/N":5}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.478046973679648,12.17319281642578]},"properties":{"address":"Koriyel","S/N":6}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.249534659301093,12.184907039168072]},"properties":{"address":"Bindigi","S/N":7}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.1808214,12.2568379]},"properties":{"address":"Dufuna","S/N":8}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.205467265064794,12.380982881881856]},"properties":{"address":"Jaba","S/N":9}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.100057278019431,12.698307908952705]},"properties":{"address":"Gwio","S/N":10}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.05868039087838,12.81995922335304]},"properties":{"address":"Garin Alkali","S/N":11}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.147654802301528,12.2149465874261]},"properties":{"address":"Birawa","S/N":12}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.423857029919779,12.098224274292669]},"properties":{"address":"Koli","S/N":13}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.49901687604521,11.756616278357285]},"properties":{"address":"Shanga","S/N":14}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.703399695143615,11.372027985230183]},"properties":{"address":"Jangalawaji","S/N":15}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.69009733027875,11.503151296040993]},"properties":{"address":"Kurbunga","S/N":16}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.317259954328582,12.269803996104335]},"properties":{"address":"Borno Kichi","S/N":17}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[11.151013797893834,12.551759199598845]},"properties":{"address":"Ngelbowa","S/N":18}}
+]}
